@@ -1,0 +1,92 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "categories": {
+      "type": "categories",
+      "blocks": {
+        "k1": { "type": "cat", "settings": { "title": "Creatine", "link": "/collections/starter-kit" } },
+        "k2": { "type": "cat", "settings": { "title": "Protein", "link": "/collections/starter-kit" } },
+        "k3": { "type": "cat", "settings": { "title": "Whey", "link": "/collections/starter-kit" } },
+        "k4": { "type": "cat", "settings": { "title": "Mass gainer", "link": "/collections/starter-kit" } },
+        "k5": { "type": "cat", "settings": { "title": "Free weights", "link": "/collections/starter-kit" } },
+        "k6": { "type": "cat", "settings": { "title": "BCAA", "link": "/collections/starter-kit" } },
+        "k7": { "type": "cat", "settings": { "title": "Bundles", "link": "/collections/starter-kit" } }
+      },
+      "block_order": ["k1", "k2", "k3", "k4", "k5", "k6", "k7"],
+      "settings": {}
+    },
+    "featured": {
+      "type": "featured-collection",
+      "blocks": {
+        "t1": { "type": "tab", "settings": { "label": "Top bundles" } },
+        "t2": { "type": "tab", "settings": { "label": "New releases" } },
+        "t3": { "type": "tab", "settings": { "label": "Selling fast" } }
+      },
+      "block_order": ["t1", "t2", "t3"],
+      "settings": {
+        "heading": "Featured products",
+        "collection": "starter-kit",
+        "count": 5,
+        "layout": "rail"
+      }
+    },
+    "pack": {
+      "type": "promo-band",
+      "settings": {}
+    },
+    "quality": {
+      "type": "why-us",
+      "blocks": {
+        "q1": {
+          "type": "point",
+          "settings": {
+            "glyph": "✔",
+            "title": "Tested every batch",
+            "body": "Third party tested for purity, with the certificate published against every lot number."
+          }
+        },
+        "q2": {
+          "type": "point",
+          "settings": {
+            "glyph": "★",
+            "title": "Coached, not just shipped",
+            "body": "Every order includes a free form check with a real coach inside 24 hours."
+          }
+        },
+        "q3": {
+          "type": "point",
+          "settings": {
+            "glyph": "↺",
+            "title": "Swap it if you sized wrong",
+            "body": "Thirty days to exchange for a different weight, no restocking fee."
+          }
+        }
+      },
+      "block_order": ["q1", "q2", "q3"],
+      "settings": {}
+    },
+    "mosaic": {
+      "type": "mosaic",
+      "settings": {}
+    },
+    "more": {
+      "type": "featured-collection",
+      "blocks": {
+        "u1": { "type": "tab", "settings": { "label": "Top bundles" } },
+        "u2": { "type": "tab", "settings": { "label": "New releases" } },
+        "u3": { "type": "tab", "settings": { "label": "Selling fast" } }
+      },
+      "block_order": ["u1", "u2", "u3"],
+      "settings": {
+        "heading": "New products",
+        "collection": "starter-kit",
+        "count": 5,
+        "layout": "grid"
+      }
+    }
+  },
+  "order": ["hero", "categories", "featured", "pack", "quality", "mosaic", "more"]
+}

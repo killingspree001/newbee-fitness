@@ -1,0 +1,25 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "t1": { "type": "point", "settings": { "text": "Free form check with a coach on every order" } },
+        "t2": { "type": "point", "settings": { "text": "Scales down to beginner weight, not just up" } },
+        "t3": { "type": "point", "settings": { "text": "30 day swap if you sized it wrong" } }
+      },
+      "block_order": ["t1", "t2", "t3"],
+      "settings": {}
+    },
+    "related": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Round out the kit",
+        "subheading": "Bought together most often",
+        "collection": "starter-kit",
+        "count": 4,
+        "layout": "grid"
+      }
+    }
+  },
+  "order": ["main", "related"]
+}

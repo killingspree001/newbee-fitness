@@ -1,0 +1,65 @@
+<section class="srch band">
+  <div class="shell">
+    <h1 class="srch__t">{{ 'general.search.title' | t }}</h1>
+
+    <form class="srch__f" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="visually-hidden" for="SearchQ">{{ 'general.search.search' | t }}</label>
+      <input class="srch__i" id="SearchQ" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}">
+      <button class="btn" type="submit">{{ 'general.search.search' | t }}</button>
+    </form>
+
+    {%- if search.performed -%}
+      <p class="srch__c">{{ 'collections.general.count' | t: count: search.results_count }}</p>
+      <ul class="srch__g">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            <li>{% render 'product-card', product: item, index: forloop.index %}</li>
+          {%- endif -%}
+        {%- else -%}
+          <li class="srch__n">{{ 'general.search.none' | t }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .srch__t {
+    font-size: var(--n2);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+
+  .srch__f {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .srch__i {
+    flex: 1 1 18rem;
+    padding: 0.7rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+  }
+
+  .srch__c {
+    margin-top: 1rem;
+    color: var(--faint);
+    font-size: 0.85rem;
+  }
+
+  .srch__g {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+    gap: var(--gap);
+    margin-top: 1.3rem;
+  }
+
+  .srch__n {
+    grid-column: 1 / -1;
+    color: var(--faint);
+  }
+</style>

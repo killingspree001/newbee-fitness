@@ -1,0 +1,60 @@
+<section class="lc band">
+  <div class="shell">
+    <h1 class="lc__t">{{ 'collections.general.view_all' | t }}</h1>
+
+    <ul class="lc__g">
+      {%- for collection in collections -%}
+        <li class="lc__i">
+          <a href="{{ collection.url }}">
+            {%- if collection.featured_image -%}
+              {{ collection.featured_image | image_url: width: 700 | image_tag: class: 'lc__img', loading: 'lazy' }}
+            {%- endif -%}
+            <span class="lc__n">{{ collection.title }}</span>
+            <span class="lc__c">{{ 'collections.general.count' | t: count: collection.products_count }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .lc__t {
+    font-size: var(--n2);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+
+  .lc__g {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+    gap: var(--gap);
+    margin-top: 1.3rem;
+  }
+
+  .lc__i {
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+
+  .lc__img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+  }
+
+  .lc__n {
+    display: block;
+    padding: 0.8rem 0.9rem 0.1rem;
+    font-weight: 700;
+  }
+
+  .lc__c {
+    display: block;
+    padding: 0 0.9rem 0.9rem;
+    color: var(--faint);
+    font-size: 0.8rem;
+  }
+</style>
