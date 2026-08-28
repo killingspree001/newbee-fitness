@@ -1,0 +1,133 @@
+<section class="mos band">
+  <div class="shell mos__grid">
+    <figure class="mos__cell mos__cell--a">
+      <img src="{{ 'photo-mosaic-1.jpg' | asset_url }}" alt="" width="700" height="700" loading="lazy">
+    </figure>
+    <figure class="mos__cell mos__cell--b">
+      <img src="{{ 'photo-mosaic-2.jpg' | asset_url }}" alt="" width="700" height="700" loading="lazy">
+    </figure>
+
+    <div class="mos__stat">
+      <p class="mos__value">{{ section.settings.value }}</p>
+      <p class="mos__label title">{{ section.settings.label }}</p>
+      <p class="mos__body">{{ section.settings.body }}</p>
+    </div>
+
+    <figure class="mos__cell mos__cell--c">
+      <img src="{{ 'photo-mosaic-3.jpg' | asset_url }}" alt="" width="700" height="700" loading="lazy">
+    </figure>
+    <figure class="mos__cell mos__cell--d">
+      <img src="{{ 'photo-mosaic-4.jpg' | asset_url }}" alt="" width="700" height="700" loading="lazy">
+    </figure>
+    <figure class="mos__cell mos__cell--e">
+      <img src="{{ 'photo-mosaic-5.jpg' | asset_url }}" alt="" width="700" height="700" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+{% stylesheet %}
+  .mos__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+  }
+
+  .mos__cell {
+    margin: 0;
+    border-radius: var(--r-md);
+    overflow: hidden;
+  }
+
+  .mos__cell img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+  }
+
+  .mos__stat {
+    grid-column: 1 / -1;
+    display: grid;
+    align-content: center;
+    gap: 0.4rem;
+    padding: 1.6rem 1.3rem;
+    border-radius: var(--r-md);
+    background: var(--panel);
+    color: #fff;
+    text-align: center;
+  }
+
+  .mos__value {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--sky);
+  }
+
+  .mos__label {
+    font-size: 0.9rem;
+  }
+
+  .mos__body {
+    margin-top: 0.5rem;
+    color: #ffffffa3;
+    font-size: 0.82rem;
+  }
+
+  @media (min-width: 900px) {
+    .mos__grid {
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+    }
+
+    .mos__cell img {
+      height: 160px;
+    }
+
+    .mos__stat {
+      grid-column: 2 / 4;
+      grid-row: 1 / 3;
+      padding: 2rem 1.6rem;
+    }
+
+    .mos__cell--a {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .mos__cell--b {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .mos__cell--c {
+      grid-column: 4;
+      grid-row: 1;
+    }
+
+    .mos__cell--d {
+      grid-column: 4;
+      grid-row: 2;
+    }
+
+    .mos__cell--e {
+      display: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Customer mosaic",
+  "settings": [
+    { "type": "text", "id": "value", "label": "Value", "default": "+12 400" },
+    { "type": "text", "id": "label", "label": "Label", "default": "Happy customers" },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body",
+      "default": "Beginners coached through their first year of training, from the first session to the first pull-up."
+    }
+  ],
+  "presets": [{ "name": "Customer mosaic" }]
+}
+{% endschema %}

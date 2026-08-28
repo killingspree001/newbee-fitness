@@ -1,0 +1,168 @@
+<section class="hero">
+  <div class="shell hero__in">
+    <div class="hero__copy">
+      <h1 class="hero__title title">{{ section.settings.heading }}</h1>
+      <p class="hero__body">{{ section.settings.body }}</p>
+
+      <div class="hero__cta">
+        {%- if section.settings.link_label != blank -%}
+          <a class="btn" href="{{ section.settings.link }}">
+            {{ section.settings.link_label }}
+            <span class="btn__dot" aria-hidden="true">&rarr;</span>
+          </a>
+        {%- endif -%}
+        {%- if section.settings.link_label_alt != blank -%}
+          <a class="btn btn--ghost" href="{{ section.settings.link_alt }}">
+            {{ section.settings.link_label_alt }}
+            <span class="btn__dot" aria-hidden="true">&rarr;</span>
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <figure class="hero__athlete">
+      {%- if section.settings.image -%}
+        {{
+          section.settings.image
+          | image_url: width: 1000
+          | image_tag: class: 'hero__athlete-img', loading: 'eager', fetchpriority: 'high', widths: '420, 640, 860, 1000', sizes: '(min-width: 900px) 36vw, 92vw'
+        }}
+      {%- else -%}
+        <img class="hero__athlete-img" src="{{ 'photo-hero.jpg' | asset_url }}" alt="" width="1200" height="1500" loading="eager" fetchpriority="high">
+      {%- endif -%}
+    </figure>
+
+    <div class="hero__feature">
+      <p class="hero__feature-name title">{{ section.settings.product_name }}</p>
+      <p class="hero__feature-sub">{{ section.settings.product_sub }}</p>
+
+      <div class="hero__feature-media">
+        {%- if section.settings.product_image -%}
+          {{ section.settings.product_image | image_url: width: 600 | image_tag: class: 'hero__feature-img', loading: 'eager' }}
+        {%- else -%}
+          <img class="hero__feature-img" src="{{ 'photo-feature.jpg' | asset_url }}" alt="" width="800" height="800" loading="eager">
+        {%- endif -%}
+      </div>
+
+      <div class="arrows hero__arrows">
+        <span class="arrow" aria-hidden="true">&lsaquo;</span>
+        <span class="arrow" aria-hidden="true">&rsaquo;</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .hero {
+    position: relative;
+    background:
+      radial-gradient(90% 70% at 60% 10%, #ffffff 0%, rgba(255, 255, 255, 0) 60%),
+      repeating-linear-gradient(38deg, #e7e6ef 0 1px, transparent 1px 46px),
+      repeating-linear-gradient(-38deg, #e7e6ef 0 1px, transparent 1px 46px),
+      var(--bg);
+  }
+
+  .hero__in {
+    display: grid;
+    gap: 1.4rem;
+    align-items: center;
+    padding-block: clamp(1.4rem, 3vw, 2.6rem);
+  }
+
+  .hero__title {
+    font-size: var(--n4);
+    max-width: 11ch;
+  }
+
+  .hero__body {
+    margin-top: 1rem;
+    max-width: 38ch;
+    color: var(--body);
+    font-size: 0.9rem;
+  }
+
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+
+  .hero__athlete {
+    margin: 0;
+  }
+
+  .hero__athlete-img {
+    width: 100%;
+    height: clamp(230px, 32vw, 330px);
+    object-fit: cover;
+    object-position: 50% 30%;
+    border-radius: var(--r-md);
+  }
+
+  .hero__feature {
+    text-align: center;
+  }
+
+  .hero__feature-name {
+    font-size: 1.1rem;
+  }
+
+  .hero__feature-sub {
+    margin-top: 0.15rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--purple);
+  }
+
+  .hero__feature-media {
+    margin-top: 0.9rem;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .hero__feature-img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+  }
+
+  .hero__arrows {
+    justify-content: center;
+    margin-top: 0.9rem;
+  }
+
+  @media (min-width: 900px) {
+    .hero__in {
+      grid-template-columns: 1.05fr 1fr 0.7fr;
+      gap: 1.8rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Unleash your potential." },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body",
+      "default": "Discover the ultimate range of kit and supplements to fuel your training and reach your goals."
+    },
+    { "type": "text", "id": "link_label", "label": "Primary button", "default": "Shop now" },
+    { "type": "url", "id": "link", "label": "Primary link" },
+    { "type": "text", "id": "link_label_alt", "label": "Secondary button", "default": "Top bundles" },
+    { "type": "url", "id": "link_alt", "label": "Secondary link" },
+    { "type": "image_picker", "id": "image", "label": "Athlete image" },
+    { "type": "text", "id": "product_name", "label": "Feature name", "default": "Nitro Whey" },
+    { "type": "text", "id": "product_sub", "label": "Feature subtitle", "default": "Whey protein" },
+    { "type": "image_picker", "id": "product_image", "label": "Feature image" }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

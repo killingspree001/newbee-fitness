@@ -1,0 +1,98 @@
+<section class="story band">
+  <div class="shell story__in">
+    <figure class="story__figure">
+      {%- if section.settings.image -%}
+        {{
+          section.settings.image
+          | image_url: width: 1100
+          | image_tag: class: 'story__img', loading: 'lazy', widths: '460, 700, 900, 1100', sizes: '(min-width: 900px) 46vw, 92vw'
+        }}
+      {%- else -%}
+        <img class="story__img" src="{{ 'photo-mosaic-2.jpg' | asset_url }}" alt="" width="700" height="700" loading="lazy">
+      {%- endif -%}
+    </figure>
+
+    <div class="story__copy">
+      {%- if section.settings.kicker != blank -%}
+        <span class="chipflag chipflag--purple">{{ section.settings.kicker }}</span>
+      {%- endif -%}
+
+      <h2 class="story__title title">{{ section.settings.heading }}</h2>
+      <div class="story__body">{{ section.settings.body }}</div>
+
+      {%- if section.settings.cta != blank -%}
+        <a class="btn story__cta" href="{{ section.settings.link }}">
+          {{ section.settings.cta }}
+          <span class="btn__dot" aria-hidden="true">&rarr;</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .story__in {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .story__figure {
+    margin: 0;
+    border-radius: var(--r-md);
+    overflow: hidden;
+  }
+
+  .story__img {
+    width: 100%;
+    height: clamp(210px, 28vw, 300px);
+    object-fit: cover;
+  }
+
+  .story__title {
+    margin-top: 0.7rem;
+    font-size: var(--n2);
+  }
+
+  .story__body {
+    margin-top: 0.8rem;
+    max-width: 48ch;
+    color: var(--body);
+    line-height: 1.7;
+  }
+
+  .story__body p + p {
+    margin-top: 0.8rem;
+  }
+
+  .story__cta {
+    margin-top: 1.4rem;
+  }
+
+  @media (min-width: 900px) {
+    .story__in {
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Story",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Our story" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Built for the first year, not the highlight reel" },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body",
+      "default": "<p>Every piece of beginner gear we could find was designed for someone who already knew what they were doing. The plates were too heavy, the programmes assumed a spotter, and the instructions were written by people who had forgotten what week one feels like.</p><p>So we built the opposite. Kit that scales down before it scales up, and coaching that answers the question you were too embarrassed to ask.</p>"
+    },
+    { "type": "text", "id": "cta", "label": "Button", "default": "Read more" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "image_picker", "id": "image", "label": "Image" }
+  ],
+  "presets": [{ "name": "Story" }]
+}
+{% endschema %}

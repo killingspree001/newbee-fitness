@@ -1,0 +1,128 @@
+<section class="rev band">
+  <div class="shell">
+    <div class="h-sec">
+      <div class="h-sec__left">
+        <h2 class="h-sec__title">{{ section.settings.heading }}</h2>
+      </div>
+      <span class="rev__score">{{ section.settings.score }}</span>
+    </div>
+
+    <ul class="rev__grid">
+      {%- for block in section.blocks -%}
+        <li class="rev__card" {{ block.shopify_attributes }}>
+          {% render 'rating', score: 5 %}
+          <blockquote class="rev__quote">{{ block.settings.quote }}</blockquote>
+          <p class="rev__by">
+            <b>{{ block.settings.name }}</b>
+            <span>{{ block.settings.meta }}</span>
+          </p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% stylesheet %}
+  .rev__score {
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--purple);
+  }
+
+  .rev__grid {
+    display: grid;
+    gap: var(--gap);
+  }
+
+  .rev__card {
+    display: grid;
+    gap: 0.8rem;
+    align-content: start;
+    padding: 1.4rem 1.3rem;
+    border-radius: var(--r-md);
+    background: var(--card);
+  }
+
+  .rev__quote {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--body);
+  }
+
+  .rev__by {
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  .rev__by b {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .rev__by span {
+    color: var(--faint);
+    font-size: 0.78rem;
+  }
+
+  @media (min-width: 820px) {
+    .rev__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Reviews",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What members say" },
+    { "type": "text", "id": "score", "label": "Score", "default": "4.9 out of 5 — 2,140 reviews" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "Quote" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Name" },
+        { "type": "text", "id": "meta", "label": "Meta", "default": "Member since 2024" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "quote": "I had bought equipment twice before and returned both. This was the first time anything came with an actual plan for the weight I could lift now.",
+            "name": "Marta O.",
+            "meta": "14 weeks in"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "quote": "The form check is the whole thing. I sent a video of my deadlift, got it back marked up the next morning, and my back stopped hurting that week.",
+            "name": "Danny R.",
+            "meta": "First year lifter"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "quote": "Nothing here made me feel like I was behind. That sounds small. It is the reason I still train.",
+            "name": "Priya S.",
+            "meta": "Member since 2024"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
