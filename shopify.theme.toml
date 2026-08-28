@@ -1,0 +1,7 @@
+[environments.dev]
+store = "newbee-fitness.myshopify.com"
+
+[environments.live]
+store = "newbee-fitness.myshopify.com"
+theme = "145665294449"
+allow-live = true
