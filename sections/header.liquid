@@ -1,0 +1,263 @@
+<header class="hd">
+  <div class="shell hd__in">
+    <div class="hd__left">
+      <button class="hd__grid" type="button" data-menu-open aria-label="{{ 'general.navigation.open' | t }}">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+
+      <nav class="hd__nav" aria-label="{{ 'general.navigation.primary' | t }}">
+        {%- for link in section.settings.menu.links limit: 4 -%}
+          <a class="hd__a" href="{{ link.url }}">{{ link.title }}</a>
+        {%- endfor -%}
+      </nav>
+    </div>
+
+    <a class="hd__logo" href="{{ routes.root_url }}">{{ shop.name }}</a>
+
+    <div class="hd__tools">
+      <a class="hd__tool" href="{{ routes.search_url }}" aria-label="{{ 'general.search.search' | t }}">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.2-3.2"></path>
+        </svg>
+      </a>
+      <a class="hd__tool" href="{{ routes.account_url }}" aria-label="{{ 'customer.account.title' | t }}">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <circle cx="12" cy="8" r="3.4"></circle>
+          <path d="M5 20a7 7 0 0 1 14 0"></path>
+        </svg>
+      </a>
+      <a class="hd__tool hd__tool--bag" href="{{ routes.cart_url }}">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <path d="M6 7h12l-1 13H7L6 7Z"></path>
+          <path d="M9 7a3 3 0 0 1 6 0"></path>
+        </svg>
+        <span class="hd__n">{{ cart.item_count }}</span>
+        <span class="visually-hidden">{{ 'general.cart.title' | t }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<dialog class="mm" id="MobileMenu">
+  <div class="shell mm__bar">
+    <span class="mm__t">{{ 'general.navigation.menu' | t }}</span>
+    <button class="mm__x" type="button" data-menu-close>{{ 'general.navigation.close' | t }}</button>
+  </div>
+  <nav class="shell mm__nav" aria-label="{{ 'general.navigation.mobile' | t }}">
+    {%- for link in section.settings.menu.links -%}
+      <a class="mm__a" href="{{ link.url }}">
+        {{ link.title }}
+        <span aria-hidden="true">&rsaquo;</span>
+      </a>
+    {%- endfor -%}
+  </nav>
+</dialog>
+
+{% stylesheet %}
+  .hd {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg);
+  }
+
+  .hd__in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1rem;
+  }
+
+  .hd__left {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    flex: 1;
+  }
+
+  .hd__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 3px);
+    gap: 2.5px;
+    place-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1.5px var(--purple);
+  }
+
+  .hd__grid span {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--purple);
+  }
+
+  .hd__nav {
+    display: none;
+    gap: 1.5rem;
+  }
+
+  .hd__a {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .hd__a:hover {
+    color: var(--purple);
+  }
+
+  .hd__logo {
+    font-size: 1.3rem;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: var(--purple);
+  }
+
+  .hd__tools {
+    display: flex;
+    align-items: center;
+    gap: 0.1rem;
+    flex: 1;
+    justify-content: end;
+  }
+
+  .hd__tool {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--ink);
+  }
+
+  .hd__tool:hover {
+    color: var(--purple);
+  }
+
+  .hd__tool--bag {
+    position: relative;
+  }
+
+  .hd__n {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.15rem;
+    display: grid;
+    place-items: center;
+    min-width: 1rem;
+    height: 1rem;
+    padding-inline: 0.2rem;
+    border-radius: 999px;
+    background: var(--purple);
+    color: #fff;
+    font-size: 0.58rem;
+    font-weight: 700;
+  }
+
+  .mm {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--card);
+  }
+
+  .mm::backdrop {
+    background: #16121f75;
+  }
+
+  .mm__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mm__t {
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.78rem;
+  }
+
+  .mm__x {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--purple);
+  }
+
+  .mm__nav {
+    display: grid;
+  }
+
+  .mm__a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 0.95rem;
+    border-bottom: 1px solid var(--line);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+  }
+
+  @media (min-width: 900px) {
+    .hd__nav {
+      display: flex;
+    }
+
+    .hd__tools {
+      gap: 0;
+      box-shadow: inset 0 0 0 1.5px var(--line);
+      border-radius: 999px;
+      flex: 0 0 auto;
+      padding: 0.15rem;
+    }
+
+    .hd__tool + .hd__tool {
+      border-left: 1px solid var(--line);
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  const fitMenu = document.getElementById("MobileMenu");
+
+  if (fitMenu) {
+    document.querySelector("[data-menu-open]")?.addEventListener("click", () => {
+      fitMenu.showModal();
+      document.body.style.overflow = "hidden";
+    });
+    fitMenu.querySelector("[data-menu-close]")?.addEventListener("click", () => fitMenu.close());
+    fitMenu.addEventListener("close", () => {
+      document.body.style.overflow = "";
+    });
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [{ "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }]
+}
+{% endschema %}

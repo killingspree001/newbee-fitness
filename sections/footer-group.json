@@ -1,0 +1,19 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "c1": { "type": "menu", "settings": { "title": "Company", "menu": "footer" } },
+        "c2": { "type": "menu", "settings": { "title": "Customer support", "menu": "footer" } },
+        "c3": { "type": "menu", "settings": { "title": "Shop", "menu": "main-menu" } },
+        "s1": { "type": "social", "settings": { "label": "Instagram", "url": "https://instagram.com" } },
+        "s2": { "type": "social", "settings": { "label": "YouTube", "url": "https://youtube.com" } }
+      },
+      "block_order": ["c1", "c2", "c3", "s1", "s2"],
+      "settings": {}
+    }
+  },
+  "order": ["footer"]
+}

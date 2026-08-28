@@ -1,0 +1,265 @@
+<section class="join">
+  <div class="shell join__card">
+    <div>
+      <h2 class="join__t">{{ section.settings.news_title }}</h2>
+      <p class="join__b">{{ section.settings.news_body }}</p>
+    </div>
+
+    {%- form 'customer', class: 'join__form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label class="visually-hidden" for="JoinEmail">{{ 'newsletter.label' | t }}</label>
+      <input class="join__in" id="JoinEmail" type="email" name="contact[email]" placeholder="{{ 'newsletter.placeholder' | t }}" required>
+      <button class="btn" type="submit">{{ 'newsletter.button' | t }}</button>
+      {%- if form.posted_successfully? -%}
+        <p class="join__msg">{{ 'newsletter.success' | t }}</p>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="shell">
+    <div class="ft__top">
+      <div>
+        <p class="ft__word">{{ section.settings.wordmark | default: shop.name }}</p>
+        <p class="ft__tag">{{ section.settings.tagline }}</p>
+        <ul class="ft__social">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'social' -%}
+              <li>
+                <a class="ft__soc" href="{{ block.settings.url }}" {{ block.shopify_attributes }}>
+                  {{- block.settings.label | slice: 0, 2 -}}
+                  <span class="visually-hidden">{{ block.settings.label }}</span>
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <div class="ft__cols">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'menu' -%}
+            <nav class="ft__col" aria-label="{{ block.settings.title }}" {{ block.shopify_attributes }}>
+              <h2 class="ft__col-t">{{ block.settings.title }}</h2>
+              <ul class="ft__list">
+                {%- for link in block.settings.menu.links -%}
+                  <li><a class="ft__a" href="{{ link.url }}">{{ link.title }}</a></li>
+                {%- endfor -%}
+              </ul>
+            </nav>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="ft__base">
+      <p class="ft__legal">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ section.settings.legal }}</p>
+      <ul class="ft__pay">
+        {%- for type in shop.enabled_payment_types limit: 6 -%}
+          <li>{{ type | payment_type_svg_tag: class: 'ft__pay-i' }}</li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+{% stylesheet %}
+  .join {
+    padding-block: var(--band);
+  }
+
+  .join__card {
+    display: grid;
+    gap: 1.2rem;
+    align-items: center;
+    padding: clamp(1.3rem, 3vw, 2.2rem);
+    border-radius: var(--r-lg);
+    background: var(--panel);
+    color: #fff;
+  }
+
+  .join__t {
+    font-size: var(--n2);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+
+  .join__b {
+    margin-top: 0.4rem;
+    max-width: 42ch;
+    color: #ffffffa8;
+  }
+
+  .join__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .join__in {
+    flex: 1 1 14rem;
+    padding: 0.8rem 1.2rem;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+  }
+
+  .join__msg {
+    flex: 1 0 100%;
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .ft {
+    background: var(--panel);
+    color: #fff;
+    padding-block: clamp(2rem, 4vw, 3rem) 1.3rem;
+  }
+
+  .ft__top {
+    display: grid;
+    gap: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #ffffff1f;
+  }
+
+  .ft__word {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+  }
+
+  .ft__tag {
+    margin-top: 0.6rem;
+    max-width: 34ch;
+    color: #ffffff9e;
+    font-size: 0.86rem;
+  }
+
+  .ft__social {
+    display: flex;
+    gap: 0.45rem;
+    margin-top: 1rem;
+  }
+
+  .ft__soc {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--r-sm);
+    background: #ffffff14;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .ft__soc:hover {
+    background: var(--purple);
+  }
+
+  .ft__cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .ft__col-t {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+
+  .ft__list {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .ft__a {
+    color: #ffffff9e;
+    font-size: 0.86rem;
+  }
+
+  .ft__a:hover {
+    color: var(--sky);
+  }
+
+  .ft__base {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.2rem;
+  }
+
+  .ft__legal {
+    color: #ffffff78;
+    font-size: 0.8rem;
+  }
+
+  .ft__pay {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .ft__pay-i {
+    width: 32px;
+    height: 21px;
+  }
+
+  @media (min-width: 800px) {
+    .join__card {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .ft__top {
+      grid-template-columns: 1fr 1.6fr;
+      gap: 2.5rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "news_title", "label": "Newsletter title", "default": "One email a week, actually useful" },
+    {
+      "type": "textarea",
+      "id": "news_body",
+      "label": "Newsletter body",
+      "default": "A movement broken down, one mistake to stop making, and whatever restocked that week."
+    },
+    { "type": "text", "id": "wordmark", "label": "Wordmark" },
+    {
+      "type": "textarea",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Kit, programming and coaching for your first year of lifting."
+    },
+    { "type": "text", "id": "legal", "label": "Legal", "default": "All rights reserved." }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu column",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Company" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    },
+    {
+      "type": "social",
+      "name": "Social link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Instagram" },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    }
+  ]
+}
+{% endschema %}
