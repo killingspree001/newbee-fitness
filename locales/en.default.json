@@ -1,0 +1,93 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content"
+    },
+    "navigation": {
+      "primary": "Primary",
+      "mobile": "Mobile",
+      "menu": "Menu",
+      "open": "Open menu",
+      "close": "Close"
+    },
+    "breadcrumb": {
+      "label": "Breadcrumb",
+      "home": "Home",
+      "all": "All products"
+    },
+    "search": {
+      "search": "Search",
+      "title": "Search",
+      "placeholder": "Search for dumbbells, kits, protein",
+      "none": "Nothing matched. Try a product name or category."
+    },
+    "cart": {
+      "title": "Cart"
+    },
+    "page": {
+      "not_found_title": "That page has left the building",
+      "not_found_body": "The link is broken, but the shop is not.",
+      "back": "Back to the shop"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Account"
+    }
+  },
+  "products": {
+    "card": {
+      "sold_out": "Sold out",
+      "top": "Top seller",
+      "sale": "Sale",
+      "instock": "In stock",
+      "available": "Available: {{ count }}/100",
+      "quick_add": "Add to cart",
+      "choose": "Choose options"
+    },
+    "product": {
+      "quantity": "Quantity",
+      "add_to_cart": "Add to cart",
+      "shipping": "Shipping",
+      "returns": "Returns and swaps",
+      "purchase_type": "Purchase options",
+      "one_time": "One time purchase"
+    }
+  },
+  "collections": {
+    "general": {
+      "label": "Collection",
+      "view_all": "View all",
+      "empty": "Nothing in this collection yet.",
+      "pagination": "Pagination",
+      "count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      }
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your cart",
+      "summary": "Order summary",
+      "remove": "Remove",
+      "note": "Order note",
+      "subtotal": "Subtotal",
+      "tax_note": "Taxes and shipping calculated at checkout.",
+      "update": "Update cart",
+      "checkout": "Checkout",
+      "empty": "Your cart is empty. Everything starts with the first session.",
+      "continue": "Start shopping",
+      "count": {
+        "one": "{{ count }} item",
+        "other": "{{ count }} items"
+      }
+    }
+  },
+  "newsletter": {
+    "label": "Email address",
+    "placeholder": "you@email.com",
+    "button": "Join",
+    "success": "You're in. Check your inbox."
+  }
+}
