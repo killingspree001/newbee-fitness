@@ -1,0 +1,239 @@
+<section class="bag band">
+  <div class="shell">
+    <h1 class="bag__title">{{ 'cart.general.title' | t }}</h1>
+
+    {%- if cart.item_count > 0 -%}
+      <form class="bag__form" action="{{ routes.cart_url }}" method="post" novalidate>
+        <div class="bag__lines">
+          <ul>
+            {%- for item in cart.items -%}
+              <li class="row">
+                <a class="row__media" href="{{ item.url }}">
+                  {%- if item.image -%}
+                    {{ item.image | image_url: width: 260 | image_tag: class: 'row__img', loading: 'lazy' }}
+                  {%- else -%}
+                    <img class="row__img" src="{{ 'photo-product-1.jpg' | asset_url }}" alt="" width="1000" height="1250">
+                  {%- endif -%}
+                </a>
+
+                <div class="row__body">
+                  <a class="row__name" href="{{ item.url }}">{{ item.product.title }}</a>
+                  {%- unless item.product.has_only_default_variant -%}
+                    <p class="row__var">{{ item.variant.title }}</p>
+                  {%- endunless -%}
+                  <a class="row__rm" href="{{ item.url_to_remove }}">{{ 'cart.general.remove' | t }}</a>
+                </div>
+
+                <div class="row__qty">
+                  <label class="visually-hidden" for="Q{{ forloop.index }}">{{ 'products.product.quantity' | t }}</label>
+                  <input class="row__qty-in" id="Q{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric">
+                </div>
+
+                <span class="row__total">{{ item.final_line_price | money }}</span>
+              </li>
+            {%- endfor -%}
+          </ul>
+
+          <button class="btn btn--outline bag__update" type="submit" name="update">{{ 'cart.general.update' | t }}</button>
+        </div>
+
+        <aside class="bag__sum">
+          <h2 class="bag__sum-t">{{ 'cart.general.summary' | t }}</h2>
+
+          <div class="bag__row">
+            <span>{{ 'cart.general.subtotal' | t }}</span>
+            <b>{{ cart.total_price | money }}</b>
+          </div>
+
+          <p class="bag__fine">{{ 'cart.general.tax_note' | t }}</p>
+
+          <label class="bag__label" for="Note">{{ 'cart.general.note' | t }}</label>
+          <textarea class="bag__note" id="Note" name="note" rows="2">{{ cart.note }}</textarea>
+
+          <button class="btn bag__go" type="submit" name="checkout">{{ 'cart.general.checkout' | t }}</button>
+        </aside>
+      </form>
+    {%- else -%}
+      <div class="bag__empty">
+        <p>{{ 'cart.general.empty' | t }}</p>
+        <a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.general.continue' | t }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .bag__title {
+    font-size: var(--n2);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    margin-bottom: 1.2rem;
+  }
+
+  .bag__form {
+    display: grid;
+    gap: var(--gap);
+    align-items: start;
+  }
+
+  .bag__lines {
+    padding: 1rem;
+    border-radius: var(--r-lg);
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 0.6rem 1rem;
+    align-items: center;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .row__qty,
+  .row__total {
+    grid-column: 2;
+  }
+
+  .row__img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: var(--r-sm);
+    background: #f2f4f7;
+  }
+
+  .row__name {
+    font-weight: 700;
+  }
+
+  .row__var {
+    color: var(--faint);
+    font-size: 0.82rem;
+  }
+
+  .row__rm {
+    display: inline-block;
+    margin-top: 0.25rem;
+    color: var(--faint);
+    font-size: 0.78rem;
+    text-decoration: underline;
+  }
+
+  .row__rm:hover {
+    color: var(--red);
+  }
+
+  .row__qty-in {
+    width: 4rem;
+    padding: 0.45rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .row__total {
+    font-weight: 700;
+  }
+
+  .bag__update {
+    margin-top: 0.9rem;
+  }
+
+  .bag__sum {
+    padding: 1.3rem;
+    border-radius: var(--r-lg);
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+
+  .bag__sum-t {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.9rem;
+  }
+
+  .bag__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bag__row b {
+    font-size: 1.2rem;
+  }
+
+  .bag__fine {
+    margin-top: 0.6rem;
+    color: var(--faint);
+    font-size: 0.8rem;
+  }
+
+  .bag__label {
+    display: block;
+    margin-top: 1rem;
+    margin-bottom: 0.35rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .bag__note {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    resize: vertical;
+  }
+
+  .bag__go {
+    width: 100%;
+    margin-top: 0.9rem;
+    border-radius: var(--r-sm);
+  }
+
+  .bag__empty {
+    display: grid;
+    justify-items: start;
+    gap: 1.1rem;
+    padding: 2.5rem 1.4rem;
+    border-radius: var(--r-lg);
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+
+  @media (min-width: 900px) {
+    .row {
+      grid-template-columns: 84px 1fr 5.5rem 6rem;
+    }
+
+    .row__qty,
+    .row__total {
+      grid-column: auto;
+    }
+
+    .row__total {
+      text-align: right;
+    }
+
+    .row__img {
+      width: 84px;
+      height: 84px;
+    }
+
+    .bag__form {
+      grid-template-columns: 1.7fr 1fr;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": []
+}
+{% endschema %}

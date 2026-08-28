@@ -1,0 +1,416 @@
+<section class="pdp band">
+  <div class="shell pdp__grid">
+    <div class="pdp__media">
+      <div class="pdp__stage">
+        {%- if product.featured_image -%}
+          {{
+            product.featured_image
+            | image_url: width: 1200
+            | image_tag: class: 'pdp__img', loading: 'eager', fetchpriority: 'high', widths: '480, 720, 960, 1200', sizes: '(min-width: 900px) 48vw, 92vw'
+          }}
+        {%- else -%}
+          <img class="pdp__img" src="{{ 'photo-product-1.jpg' | asset_url }}" alt="" width="1000" height="1250">
+        {%- endif -%}
+      </div>
+
+      {%- if product.images.size > 1 -%}
+        <ul class="pdp__thumbs">
+          {%- for image in product.images limit: 5 -%}
+            <li>{{ image | image_url: width: 300 | image_tag: class: 'pdp__thumb', loading: 'lazy' }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="pdp__info">
+      <nav class="pdp__crumbs" aria-label="{{ 'general.breadcrumb.label' | t }}">
+        <a href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t }}</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ routes.all_products_collection_url }}">{{ 'general.breadcrumb.all' | t }}</a>
+      </nav>
+
+      <h1 class="pdp__title">{{ product.title }}</h1>
+
+      <div class="pdp__meta">
+        {% render 'rating', score: 5, count: '4.9 (312)' %}
+        {%- if product.available -%}
+          <span class="flag flag--green">{{ 'products.card.instock' | t }}</span>
+        {%- endif -%}
+      </div>
+
+      <p class="pdp__price">
+        {{ product.price | money }}
+        {%- if product.compare_at_price > product.price -%}
+          <s>{{ product.compare_at_price | money }}</s>
+          {%- assign off = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round -%}
+          <span class="flag">-{{ off }}%</span>
+        {%- endif -%}
+      </p>
+
+      {%- form 'product', product, class: 'pdp__form' -%}
+        {%- unless product.has_only_default_variant -%}
+          <fieldset class="pdp__opts">
+            <legend class="pdp__legend">{{ product.options_with_values[0].name }}</legend>
+            <div class="pdp__chips">
+              {%- for variant in product.variants -%}
+                <label class="chip {% unless variant.available %}chip--out{% endunless %}">
+                  <input type="radio" name="id" value="{{ variant.id }}"
+                    {% if variant == product.selected_or_first_available_variant %}checked{% endif %}
+                    {% unless variant.available %}disabled{% endunless %}>
+                  <span>{{ variant.title }}</span>
+                </label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- else -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        {%- endunless -%}
+
+        {%- if product.selling_plan_groups.size > 0 -%}
+          <fieldset class="pdp__opts">
+            <legend class="pdp__legend">{{ 'products.product.purchase_type' | t }}</legend>
+            <label class="plan">
+              <input type="radio" name="selling_plan" value="" checked>
+              <span>{{ 'products.product.one_time' | t }}</span>
+              <span class="plan__p">{{ product.price | money }}</span>
+            </label>
+            {%- for group in product.selling_plan_groups -%}
+              {%- for plan in group.selling_plans -%}
+                <label class="plan">
+                  <input type="radio" name="selling_plan" value="{{ plan.id }}">
+                  <span>{{ plan.name }}</span>
+                </label>
+              {%- endfor -%}
+            {%- endfor -%}
+          </fieldset>
+        {%- endif -%}
+
+        <div class="pdp__buy">
+          <label class="visually-hidden" for="Qty">{{ 'products.product.quantity' | t }}</label>
+          <input class="pdp__qty" id="Qty" type="number" name="quantity" value="1" min="1" inputmode="numeric">
+          <button class="btn pdp__add" type="submit" {% unless product.available %}disabled{% endunless %}>
+            {%- if product.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.card.sold_out' | t }}{%- endif -%}
+          </button>
+        </div>
+
+        {{ form | payment_button }}
+      {%- endform -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="pdp__points">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      <div class="pdp__rte">{{ product.description }}</div>
+
+      <details class="acc">
+        <summary class="acc__h">{{ 'products.product.shipping' | t }}</summary>
+        <p class="acc__b">{{ section.settings.shipping_text }}</p>
+      </details>
+
+      <details class="acc">
+        <summary class="acc__h">{{ 'products.product.returns' | t }}</summary>
+        <p class="acc__b">{{ section.settings.returns_text }}</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .pdp__grid {
+    display: grid;
+    gap: clamp(1.2rem, 3vw, 2.4rem);
+    align-items: start;
+  }
+
+  .pdp__stage {
+    height: clamp(280px, 44vw, 420px);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+
+  .pdp__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pdp__thumbs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(62px, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .pdp__thumb {
+    width: 100%;
+    height: 62px;
+    object-fit: cover;
+    border-radius: var(--r-sm);
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+
+  .pdp__info {
+    padding: clamp(1.1rem, 2.5vw, 1.8rem);
+    border-radius: var(--r-lg);
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+
+  .pdp__crumbs {
+    display: flex;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--faint);
+  }
+
+  .pdp__title {
+    margin-top: 0.6rem;
+    font-size: var(--n2);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+
+  .pdp__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 0.6rem;
+  }
+
+  .pdp__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.55rem;
+    margin-top: 1rem;
+    font-size: 1.6rem;
+    font-weight: 800;
+  }
+
+  .pdp__price s {
+    color: var(--faint);
+    font-size: 0.95rem;
+    font-weight: 400;
+  }
+
+  .pdp__form {
+    margin-top: 1.3rem;
+  }
+
+  .pdp__opts {
+    border: 0;
+    padding: 0;
+    margin: 0 0 1.1rem;
+  }
+
+  .pdp__legend {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.55rem;
+  }
+
+  .pdp__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .chip {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .chip input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+
+  .chip span {
+    display: grid;
+    place-items: center;
+    min-width: 3.4rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .chip:has(input:checked) span {
+    border-color: var(--red);
+    background: var(--purple-soft);
+    color: var(--red);
+  }
+
+  .chip--out span {
+    color: var(--faint);
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+
+  .plan {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    margin-bottom: 0.4rem;
+    cursor: pointer;
+  }
+
+  .plan:has(input:checked) {
+    border-color: var(--red);
+    background: var(--purple-soft);
+  }
+
+  .plan__p {
+    margin-left: auto;
+    font-weight: 700;
+  }
+
+  .pdp__buy {
+    display: flex;
+    gap: 0.55rem;
+  }
+
+  .pdp__qty {
+    width: 4.6rem;
+    padding: 0.7rem 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .pdp__add {
+    flex: 1;
+    border-radius: var(--r-sm);
+  }
+
+  .pdp__add[disabled] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .pdp__points {
+    display: grid;
+    gap: 0.45rem;
+    margin-top: 1.3rem;
+  }
+
+  .pdp__points li {
+    position: relative;
+    padding-left: 1.3rem;
+    font-size: 0.88rem;
+    color: var(--body);
+  }
+
+  .pdp__points li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  .pdp__rte {
+    margin-top: 1.3rem;
+    color: var(--body);
+    line-height: 1.7;
+  }
+
+  .pdp__rte p + p {
+    margin-top: 0.8rem;
+  }
+
+  .acc {
+    border-top: 1px solid var(--line);
+    padding-block: 1rem;
+  }
+
+  .acc__h {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .acc__h::-webkit-details-marker {
+    display: none;
+  }
+
+  .acc__h::after {
+    content: "+";
+    color: var(--red);
+  }
+
+  .acc[open] .acc__h::after {
+    content: "\2013";
+  }
+
+  .acc__b {
+    margin-top: 0.7rem;
+    color: var(--body);
+    max-width: 54ch;
+  }
+
+  @media (min-width: 900px) {
+    .pdp__grid {
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+
+    .pdp__media {
+      position: sticky;
+      top: 7.5rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "shipping_text",
+      "label": "Shipping",
+      "default": "Dispatched within 48 hours. Standard delivery is 3 to 5 working days and free over $75."
+    },
+    {
+      "type": "textarea",
+      "id": "returns_text",
+      "label": "Returns",
+      "default": "Train with it for 30 days. Wrong weight for where you are? Send it back and we swap it, no restocking fee."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "Point" }]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product",
+      "blocks": [
+        { "type": "point", "settings": { "text": "Free form check with a coach on every order" } },
+        { "type": "point", "settings": { "text": "Scales down to beginner weight, not just up" } },
+        { "type": "point", "settings": { "text": "30 day swap if you sized it wrong" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

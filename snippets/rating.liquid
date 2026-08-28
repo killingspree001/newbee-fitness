@@ -1,0 +1,26 @@
+{% doc %}
+  Renders a five star rating with an optional score or review label.
+
+  @param {number} [score] - Whole number of filled stars, 0 to 5
+  @param {string} [count] - Label shown next to the stars
+
+  @example
+  {% render 'rating', score: 5, count: '4.9' %}
+{% enddoc %}
+
+{%- liquid
+  assign filled = score | default: 5
+  assign hollow = 5 | minus: filled
+-%}
+
+<span class="stars">
+  <span class="stars__on" aria-hidden="true">
+    {%- for i in (1..filled) -%}&#9733;{%- endfor -%}
+    {%- if hollow > 0 -%}
+      {%- for i in (1..hollow) -%}&#9734;{%- endfor -%}
+    {%- endif -%}
+  </span>
+  {%- if count != blank -%}
+    <span>{{ count }}</span>
+  {%- endif -%}
+</span>

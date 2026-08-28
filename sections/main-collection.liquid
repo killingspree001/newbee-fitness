@@ -1,0 +1,98 @@
+<section class="plp band">
+  <div class="shell">
+    <header class="plp__head">
+      <div>
+        <span class="flag">{{ 'collections.general.label' | t }}</span>
+        <h1 class="plp__title">{{ collection.title }}</h1>
+        {%- if collection.description != blank -%}
+          <div class="plp__desc">{{ collection.description }}</div>
+        {%- endif -%}
+      </div>
+      <p class="plp__count">{{ 'collections.general.count' | t: count: collection.products_count }}</p>
+    </header>
+
+    {%- paginate collection.products by 12 -%}
+      <ul class="plp__grid">
+        {%- for product in collection.products -%}
+          <li>{% render 'product-card', product: product, index: forloop.index %}</li>
+        {%- else -%}
+          <li class="plp__empty">{{ 'collections.general.empty' | t }}</li>
+        {%- endfor -%}
+      </ul>
+
+      {%- if paginate.pages > 1 -%}
+        <nav class="plp__pager" aria-label="{{ 'collections.general.pagination' | t }}">{{ paginate | default_pagination }}</nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .plp__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .plp__title {
+    margin-top: 0.5rem;
+    font-size: var(--n2);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+
+  .plp__desc {
+    margin-top: 0.5rem;
+    max-width: 56ch;
+    color: var(--body);
+  }
+
+  .plp__count {
+    color: var(--faint);
+    font-size: 0.85rem;
+  }
+
+  .plp__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+    gap: var(--gap);
+  }
+
+  .plp__empty {
+    grid-column: 1 / -1;
+    color: var(--faint);
+  }
+
+  .plp__pager {
+    display: flex;
+    justify-content: center;
+    gap: 0.35rem;
+    margin-top: 2rem;
+  }
+
+  .plp__pager a,
+  .plp__pager span {
+    display: inline-block;
+    padding: 0.45rem 0.8rem;
+    border-radius: var(--r-sm);
+    background: var(--card);
+    border: 1px solid var(--line);
+    font-weight: 600;
+  }
+
+  .plp__pager .current {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": []
+}
+{% endschema %}
